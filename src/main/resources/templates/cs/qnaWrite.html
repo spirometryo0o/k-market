@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>문의글 작성 - 케이마켓 고객센터</title>
+
+  <link rel="stylesheet" th:href="@{/css/common.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+
+  <link rel="stylesheet"
+        th:href="@{/css/cs/cs-common.css}">
+
+  <link rel="stylesheet"
+        th:href="@{/css/cs/qnaWrite.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="page-wrapper">
+  <aside th:replace="~{fragments/aside :: aside}"></aside>
+  <div class="main-content">
+    <div id="wrapper">
+
+  <!-- 현재 위치 -->
+  <div class="breadcrumb">
+    <a th:href="@{/}">
+      홈
+    </a>
+
+    <span>&gt;</span>
+
+    <a th:href="@{/cs/index}">
+      고객센터
+    </a>
+
+    <span>&gt;</span>
+
+    <a th:href="@{/cs/qnaList}">
+      문의하기
+    </a>
+
+    <span>&gt;</span>
+
+    <span>문의글 작성</span>
+  </div>
+
+  <!-- 메인 영역 -->
+  <main>
+    <div class="cs-flex">
+
+      <!-- 문의 유형 메뉴 -->
+      <aside class="cs-aside">
+        <h2>문의하기</h2>
+
+        <ul>
+          <li>
+            <a th:href="@{/cs/qnaList}">
+              전체
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='회원')}">
+              회원
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='상품')}">
+              상품
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='주문')}">
+              주문
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='결제')}">
+              결제
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='배송')}">
+              배송
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='취소·반품·교환')}">
+              취소·반품·교환
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/qnaList(category1='쿠폰·혜택')}">
+              쿠폰·혜택
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- 문의 작성 콘텐츠 -->
+      <section class="cs-content">
+
+        <!-- 제목 영역 -->
+        <div class="content-heading">
+          <div>
+            <h2>문의글 작성</h2>
+
+            <p class="desc">
+              문의 유형과 내용을 정확하게 입력해주세요.
+            </p>
+          </div>
+
+          <a th:href="@{/cs/index}"
+             class="cs-home-link">
+            고객센터 홈
+          </a>
+        </div>
+
+        <!-- 문의 작성 폼 -->
+        <form th:action="@{/cs/qnaWrite}"
+              th:object="${qna}"
+              method="post"
+              class="write-form"
+              id="qna-write-form">
+
+          <!-- 문의 유형 -->
+          <div class="form-row">
+            <label for="category1">
+              문의 유형
+              <span class="required">*</span>
+            </label>
+
+            <div class="select-group">
+              <select id="category1"
+                      th:field="*{category1}"
+                      required>
+                <option value="">
+                  1차 유형을 선택해주세요.
+                </option>
+
+                <option value="회원">
+                  회원
+                </option>
+
+                <option value="상품">
+                  상품
+                </option>
+
+                <option value="주문">
+                  주문
+                </option>
+
+                <option value="결제">
+                  결제
+                </option>
+
+                <option value="배송">
+                  배송
+                </option>
+
+                <option value="취소·반품·교환">
+                  취소·반품·교환
+                </option>
+
+                <option value="쿠폰·혜택">
+                  쿠폰·혜택
+                </option>
+              </select>
+
+              <select id="category2"
+                      th:field="*{category2}"
+                      required
+                      th:attr="data-selected-value=*{category2}">
+                <option value="">
+                  2차 유형을 선택해주세요.
+                </option>
+              </select>
+            </div>
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('category1')}"
+               th:errors="*{category1}">
+              1차 유형을 선택해주세요.
+            </p>
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('category2')}"
+               th:errors="*{category2}">
+              2차 유형을 선택해주세요.
+            </p>
+          </div>
+
+          <!-- 문의 제목 -->
+          <div class="form-row">
+            <label for="title">
+              제목
+              <span class="required">*</span>
+            </label>
+
+            <input type="text"
+                   id="title"
+                   th:field="*{title}"
+                   maxlength="100"
+                   required
+                   placeholder="문의 제목을 입력해주세요."
+                   th:classappend="${#fields.hasErrors('title')}
+                                   ? ' is-error'
+                                   : ''">
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('title')}"
+               th:errors="*{title}">
+              제목을 입력해주세요.
+            </p>
+          </div>
+
+          <!-- 문의 내용 -->
+          <div class="form-row">
+            <label for="content">
+              내용
+              <span class="required">*</span>
+            </label>
+
+            <textarea id="content"
+                      th:field="*{content}"
+                      maxlength="2000"
+                      required
+                      placeholder="문의 내용을 자세히 입력해주세요."
+                      th:classappend="${#fields.hasErrors('content')}
+                                      ? ' is-error'
+                                      : ''"></textarea>
+
+            <div class="textarea-info">
+              <p class="field-help">
+                민감한 개인정보는 입력하지 마세요.
+              </p>
+
+              <span id="content-count">
+                                0 / 2000
+                            </span>
+            </div>
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('content')}"
+               th:errors="*{content}">
+              문의 내용을 입력해주세요.
+            </p>
+          </div>
+
+          <!-- 문의 작성 안내 -->
+          <div class="qna-notice">
+            <strong>문의 작성 안내</strong>
+
+            <ul>
+              <li>
+                답변까지 시간이 소요될 수 있습니다.
+              </li>
+
+              <li>
+                관리자가 답변하면 상태가 답변완료로 변경됩니다.
+              </li>
+
+              <li>
+                주민등록번호, 계좌번호, 비밀번호 등 민감한 정보는 입력하지 마세요.
+              </li>
+            </ul>
+          </div>
+
+          <!-- 버튼 영역 -->
+          <div class="btn-area qna-write-btn-area">
+            <a th:href="@{/cs/qnaList}"
+               class="btn btn-gray">
+              취소하기
+            </a>
+
+            <button type="submit"
+                    class="btn btn-red">
+              등록하기
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+    </div>
+  </main>
+    </div>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const categoryMap = {
+      "회원": [
+        "회원가입",
+        "로그인",
+        "비밀번호",
+        "회원정보",
+        "회원탈퇴"
+      ],
+      "상품": [
+        "상품정보",
+        "상품옵션",
+        "재입고",
+        "품절"
+      ],
+      "주문": [
+        "주문조회",
+        "주문변경",
+        "주문취소",
+        "주문오류"
+      ],
+      "결제": [
+        "결제방법",
+        "무통장입금",
+        "결제오류",
+        "현금영수증"
+      ],
+      "배송": [
+        "배송조회",
+        "배송지변경",
+        "배송지연",
+        "배송완료"
+      ],
+      "취소·반품·교환": [
+        "주문취소",
+        "반품신청",
+        "교환신청",
+        "환불"
+      ],
+      "쿠폰·혜택": [
+        "쿠폰사용",
+        "포인트",
+        "이벤트",
+        "할인혜택"
+      ]
+    };
+
+    const category1Select =
+            document.getElementById("category1");
+
+    const category2Select =
+            document.getElementById("category2");
+
+    const contentTextarea =
+            document.getElementById("content");
+
+    const contentCount =
+            document.getElementById("content-count");
+
+    /* 2차 유형 목록 생성 */
+    const renderCategory2Options = (selectedValue = "") => {
+      const category1Value = category1Select.value;
+      const category2List = categoryMap[category1Value] || [];
+
+      category2Select.innerHTML =
+              '<option value="">2차 유형을 선택해주세요.</option>';
+
+      category2List.forEach((category2) => {
+        const option = document.createElement("option");
+
+        option.value = category2;
+        option.textContent = category2;
+        option.selected = category2 === selectedValue;
+
+        category2Select.appendChild(option);
+      });
+    };
+
+    /* 문의 내용 글자 수 표시 */
+    const updateContentCount = () => {
+      contentCount.textContent =
+              `${contentTextarea.value.length} / 2000`;
+    };
+
+    /* 초기 2차 유형 복원 */
+    const initialCategory2 =
+            category2Select.dataset.selectedValue || "";
+
+    renderCategory2Options(initialCategory2);
+    updateContentCount();
+
+    /* 1차 유형 변경 */
+    category1Select.addEventListener("change", () => {
+      renderCategory2Options();
+    });
+
+    /* 문의 내용 입력 */
+    contentTextarea.addEventListener(
+            "input",
+            updateContentCount
+    );
+  });
+</script>
+
+</body>
+</html>

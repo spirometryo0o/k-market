@@ -1,0 +1,290 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== MAIN ===== */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== 로그인 폼 박스 (색상 및 트렌디 최적화 버전) ===== */
+.login-box {
+    width: 440px;
+    padding: 40px;
+    /* 은은한 그린 그라데이션과 부드러운 배경색 */
+    background: linear-gradient(145deg, #f4fbf6, #ffffff);
+    border: 1px solid #d3ebd8;
+    border-radius: 17px;
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.06);
+}
+
+.login-box h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #4CAF50;
+    color: #1e4620; /* 텍스트도 짙은 그린 톤으로 매칭 */
+}
+
+.login-form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: stretch;
+}
+
+.input-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.input-row label {
+    width: 75px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3b593d;
+    flex-shrink: 0;
+}
+
+/* icon input */
+.input-box{position:relative;flex:1;}
+.input-box i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#b8b8b8;font-size:16px;transition:.25s;pointer-events:none;}
+.input-box input {
+    flex: 1;
+    height: 44px;
+    border: 1px solid #c2ded0;
+    border-radius: 8px;
+    padding:0 14px 0 45px;
+    font-size: 14px;
+    outline: none;
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+/* 입력 폼 포커스 시 그린 하이라이트 효과 극대화 */
+.input-box:focus-within input {
+    border-color: #4CAF50;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.12);
+}
+
+/* 로그인 버튼 - 더 선명한 색감과 그림자 효과 */
+.btn-login {
+    width: 120px;
+    min-width: 79px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    background: linear-gradient(135deg, #4CAF50, #43a047);
+    color: #fff;
+    border: none;
+    border-radius: 29px;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, .2);
+    transition: all .25s ease;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #43a047, #388E3C);
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.3);
+}
+
+.btn-login:active {
+    transform: scale(0.97);
+}
+
+/* 자동로그인 / 링크 영역 깔끔 정렬 */
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 4px;
+    font-size: 13px;
+    color: #556b58;
+    margin-bottom: 28px;
+    padding: 0 2px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.login-options input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #4CAF50;
+}
+
+.login-options a {
+    color: #556b58;
+    transition: color 0.2s;
+}
+
+.login-options a:hover {
+    color: #4CAF50;
+}
+
+.login-options span {
+    color: #d1ded4;
+}
+
+/* 소셜 로그인 구분선 및 버튼 스타일 */
+.social-login {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 8px;
+    border-top: 1px dashed #cbdccf;
+    padding-top: 24px;
+}
+
+.social-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.social-btn.naver { background-color: #03C75A; }
+.social-btn.kakao { background-color: #FEE500; color: #191919; }
+.social-btn.google { background-color: #fff; border: 1px solid #e2e8f0; color: #4f5b66; }
+
+/* ===== 어워드 로고 및 기타 하단 공통 스타일 ===== */
+.award-logos {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    width: 900px;
+}
+
+.award-item {
+    flex: 1;
+    height: 64px;
+    border: 1px solid #e3eee5;
+    border-radius: 10px;
+    background-color: #fafdfb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    min-width: 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.award-item:hover {
+    box-shadow: 0 6px 14px rgba(76, 175, 80, 0.12);
+    transform: translateY(-2px);
+}
+
+.award-item img {
+    max-width: 100%;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+.banner-box {
+    width: 420px;
+    height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(15, 61, 36, 0.18);
+}
+/* 프로모션 배너 이미지 (70% 할인 애니메이션 SVG) */
+.banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* 비율 유지하며 가득 채우기 */
+    display: block;
+}
+
+.banner-box a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+}
+.input-box:focus-within i{color:#4CAF50;animation:shake .4s;}.input-box i.fa-circle-check,.input-box i.fa-lock-open{color:#2ecc71;animation:pop .25s;}@keyframes shake{0%{transform:translateY(-50%) rotate(0)}25%{transform:translateY(-50%) rotate(-12deg)}50%{transform:translateY(-50%) rotate(12deg)}75%{transform:translateY(-50%) rotate(-8deg)}100%{transform:translateY(-50%) rotate(0)}}@keyframes pop{0%{transform:translateY(-50%) scale(.7)}60%{transform:translateY(-50%) scale(1.25)}100%{transform:translateY(-50%) scale(1)}}

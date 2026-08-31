@@ -1,0 +1,78 @@
+.management-table-scroll {
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    min-width: 1080px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-top: 2px solid var(--adm-gray-700);
+    border-bottom: 1px solid var(--adm-gray-300);
+    font-size: 12px;
+}
+
+.management-table img {
+    display: block;
+    width: 104px;
+    height: 44px;
+    object-fit: cover;
+    border: 1px solid var(--adm-gray-300);
+    border-radius: 4px;
+    background: var(--adm-gray-100);
+}
+
+.management-table th,
+.management-table td {
+    padding: 9px 8px;
+    border-top: 1px solid var(--adm-gray-300);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.management-table tr:first-child th {
+    border-top: 0;
+}
+
+.management-table th {
+    background: var(--adm-gray-100);
+    color: var(--adm-gray-700);
+    font-weight: 800;
+}
+
+.management-table td {
+    color: var(--adm-gray-900);
+    background: var(--adm-white);
+}
+
+.management-table input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--adm-primary);
+    vertical-align: middle;
+}
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--adm-gray-700);
+}
+
+.admin-pagination a,
+.admin-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 24px;
+    color: inherit;
+}
+
+.admin-pagination a:hover,
+.admin-pagination .current {
+    color: var(--adm-primary);
+    font-weight: 800;
+}

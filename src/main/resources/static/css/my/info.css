@@ -1,0 +1,1586 @@
+/* 사이드바 + 콘텐츠 영역을 나란히 배치 */
+.my-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ===== 2번 영역: SIDEBAR ===== */
+.sidebar {
+    width: 160px;
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    color: #4CAF50;
+    font-weight: bold;
+    background-color: #f9fff9;
+}
+
+/* ===== 1번 영역: 요약 정보 (가로 풀폭, 브랜드 컬러 배경) ===== */
+.my-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px 28px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+.my-summary-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #333;
+    position: relative;
+    padding-left: 12px;
+}
+
+.my-summary-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background-color: #ff5a1f;
+}
+
+.summary-items {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-item {
+    width: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #888;
+    font-weight: 500;
+}
+
+.summary-num {
+    font-size: 16px;
+    color: #ff5a1f;
+    font-weight: 700;
+}
+
+.summary-divider {
+    width: 1px;
+    height: 28px;
+    background-color: #eee;
+}
+/* ===== CONTENT AREA ===== */
+.my-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ===== 3번 영역: 배너 광고 ===== */
+.my-banner {
+    width: 100%;
+    height: 86px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.my-banner a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.my-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* ===== 공통 섹션 스타일 ===== */
+.my-section {
+    border: 1px solid #ddd;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    background-color: #fafafa;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.btn-more {
+    font-size: 12px;
+    color: #333;
+}
+.btn-more:hover {
+    text-decoration: underline;
+}
+
+/* ===== 4~7번 영역: 최근주문내역 테이블 ===== */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-table th {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #838383;
+    color: #fff;
+    text-align: center;
+    border-right: 1px solid #ccc;
+}
+
+.order-table th:last-child {
+    border-right: none;
+}
+
+.order-table td {
+    padding: 15px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #ddd;
+    border-right: 1px solid #eee;
+}
+
+.order-table td:last-child {
+    border-right: none;
+}
+
+.order-table tr:last-child td {
+    border-bottom: none;
+}
+
+.order-date {
+    color: #333;
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+/* 6번 영역: 상품 정보 */
+.order-product {
+    text-align: left !important;
+}
+
+.product-inner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.product-img {
+    width: 70px;
+    height: 70px;
+    border: 1px solid #ddd;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #aaa;
+    font-size: 11px;
+    text-align: center;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.product-info .order-no a {
+    color: #0066cc;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.product-info .company-name {
+    color: #333;
+    text-decoration: underline;
+}
+
+.product-info .product-name {
+    color: #333;
+    text-decoration: underline;
+}
+
+.product-qty {
+    font-size: 12px;
+    color: #888;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 2px;
+}
+
+/* 배송 상태 */
+.order-status {
+    text-align: center;
+    vertical-align: middle !important;
+    color: #333;
+}
+
+/* 7번 영역: 확인/신청 버튼 그룹 */
+.order-action {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.action-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 90px;
+    margin: 0 auto;
+}
+
+.action-btn-group a {
+    display: block;
+    padding: 4px 0;
+    font-size: 11px;
+    text-align: center;
+    border-radius: 2px;
+}
+
+.action-btn-group .btn-blue {
+    background-color: #4a7ac5;
+    color: #fff;
+    border: 1px solid #3b629b;
+}
+.action-btn-group .btn-blue:hover {
+    background-color: #3b629b;
+}
+
+.action-btn-group .btn-white {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #999;
+}
+.action-btn-group .btn-white:hover {
+    background-color: #f5f5f5;
+}
+
+/* ===== 포인트적립내역 테이블 ===== */
+.point-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.point-table th {
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.point-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+.point-table tr:last-child td {
+    border-bottom: none;
+}
+
+.point-plus {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.point-minus {
+    color: #e53935;
+    font-weight: bold;
+}
+
+/* ===== 연동 로그인 영역 ===== */
+.social-login-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.social-login-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.35;
+    filter: grayscale(60%);
+    transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.social-login-item.active {
+    opacity: 1;
+    filter: none;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    background-color: #ccc;
+}
+
+.social-icon-local {
+    background-color: #6b7280;
+    font-size: 11px;
+}
+
+.social-login-item.active .social-icon-local {
+    background-color: #4a90d9;
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.18);
+}
+
+.social-icon-naver {
+    background-color: #03C75A;
+}
+
+.social-login-item.active .social-icon-naver {
+    box-shadow: 0 0 0 3px rgba(3, 199, 90, 0.18);
+}
+
+.social-icon-kakao {
+    background-color: #FEE500;
+    color: #3C1E1E;
+}
+
+.social-login-item.active .social-icon-kakao {
+    box-shadow: 0 0 0 3px rgba(254, 229, 0, 0.35);
+}
+
+.social-icon-google {
+    background-color: #fff;
+    color: #444;
+    border: 1px solid #ddd;
+}
+
+.social-login-item.active .social-icon-google {
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.18);
+}
+
+.social-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #4CAF50;
+    visibility: hidden;
+}
+
+.social-login-item.active .social-badge {
+    visibility: visible;
+}
+
+/* ===== 나의설정 폼 ===== */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.info-table th {
+    width: 130px;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.info-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.info-table tr:last-child th,
+.info-table tr:last-child td {
+    border-bottom: none;
+}
+
+.info-value {
+    color: #333;
+    font-size: 13px;
+}
+
+/* ===== 입력 필드 공통 ===== */
+.info-input {
+    padding: 7px 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: inherit;
+    color: #333;
+    background-color: #fff;
+}
+
+.info-input:disabled {
+    background-color: #f5f5f5;
+    color: #aaa;
+    cursor: default;
+}
+
+.info-input:focus {
+    outline: none;
+    border-color: #4a90d9;
+}
+
+/* ===== 버튼 공통 ===== */
+.btn-info-action {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #fff;
+    color: #ff5a1f;
+    border: 1.5px solid #ff5a1f;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.btn-info-action:hover {
+    background-color: #ff5a1f;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 90, 31, 0.28);
+    transform: translateY(-1px);
+}
+
+.btn-info-edit {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(74, 144, 217, 0.35);
+    transition: all 0.15s ease;
+}
+
+.btn-info-edit:hover {
+    background-color: #357abd;
+    box-shadow: 0 4px 10px rgba(74, 144, 217, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn-info-edit:active,
+.btn-info-action:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-info-save {
+    background-color: #4CAF50 !important;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.35) !important;
+}
+
+.btn-info-save:hover {
+    background-color: #3d9140 !important;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.45) !important;
+}
+
+/* ===== 비밀번호 수정 영역 ===== */
+.pw-edit-section {
+    margin-top: 12px;
+    padding: 20px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-width: 380px;
+}
+
+.pw-check-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pw-check-row-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pw-check-row .info-input {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    padding: 9px 12px;
+}
+
+.pw-check-row .btn-info-edit {
+    flex-shrink: 0;
+    padding: 9px 16px;
+}
+
+.pw-new-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #ddd;
+}
+
+.pw-new-row .info-input {
+    width: 100%;
+    padding: 9px 12px;
+}
+
+.pw-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pw-new-row .btn-info-save {
+    align-self: flex-end;
+    margin-top: 4px;
+    padding: 9px 20px;
+}
+
+.pw-msg {
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 14px;
+    display: block;
+}
+
+.pw-msg.pw-msg-success {
+    color: #4CAF50;
+}
+
+.pw-msg.pw-msg-error {
+    color: #e53935;
+}
+
+/* ===== Email 행 ===== */
+.info-email-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.info-email-local {
+    width: 120px;
+}
+
+.info-at {
+    color: #555;
+    font-size: 13px;
+}
+
+.info-email-domain {
+    width: 120px;
+}
+
+.info-select {
+    padding: 7px 8px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: inherit;
+    color: #333;
+    background-color: #fff;
+}
+
+.info-select:disabled {
+    background-color: #f5f5f5;
+    color: #aaa;
+}
+
+/* ===== 휴대폰 행 ===== */
+.info-phone-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.info-phone-part {
+    width: 70px;
+    text-align: center;
+}
+
+.info-dash {
+    color: #555;
+    font-size: 13px;
+}
+
+/* ===== 주소 행 ===== */
+.info-addr-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.info-postcode {
+    width: 130px;
+}
+
+.info-addr-full {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 6px;
+    box-sizing: border-box;
+}
+
+/* ===== 탈퇴 버튼 ===== */
+.btn-withdraw {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #e53935;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-withdraw:hover {
+    background-color: #c62828;
+}
+
+/* ===== 수정하기 최종 제출 버튼 ===== */
+.info-submit-wrap {
+    text-align: center;
+    padding: 24px 0 10px;
+}
+
+.btn-info-submit {
+    width: 260px;
+    padding: 15px 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: linear-gradient(135deg, #ff7a3d, #ff5a1f);
+    color: #fff;
+    border: none;
+    border-radius: 26px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(255, 90, 31, 0.35);
+    transition: all 0.15s ease;
+}
+
+.btn-info-submit:hover {
+    background: linear-gradient(135deg, #ff6a28, #f04f16);
+    box-shadow: 0 8px 20px rgba(255, 90, 31, 0.45);
+    transform: translateY(-2px);
+}
+
+.btn-info-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(255, 90, 31, 0.35);
+}
+
+/* ===== 상품평 리스트 테이블 (home 메인 화면) ===== */
+.review-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.review-list-table th {
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.review-list-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+.review-list-table tr:last-child td {
+    border-bottom: none;
+}
+
+.review-list-star {
+    letter-spacing: 1px;
+}
+
+.star-filled {
+    color: #f5b301;
+}
+
+.star-empty {
+    color: #ddd;
+}
+
+/* ===== 문의내역 리스트 테이블 (home 메인 화면) ===== */
+.inquiry-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inquiry-list-table th {
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.inquiry-list-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+.inquiry-list-table tr:last-child td {
+    border-bottom: none;
+}
+
+.inquiry-status-checking {
+    color: #888;
+}
+
+.inquiry-status-done {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* ===== 나의설정 (home 메인 화면) ===== */
+.my-settings-grid {
+    display: flex;
+    gap: 1px;
+    background-color: #eee;
+}
+
+.my-settings-item {
+    flex: 1;
+    background-color: #fff;
+    padding: 16px 18px;
+}
+
+.my-settings-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.my-settings-edit {
+    font-size: 12px;
+    font-weight: normal;
+    color: #4a90d9;
+    text-decoration: underline;
+    margin-left: 6px;
+}
+
+.my-settings-value {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.my-settings-meta {
+    font-size: 12px;
+    color: #999;
+}
+
+/* =========================================================
+   전체주문내역 페이지 전용 (orders.html)
+   ========================================================= */
+
+/* ===== 기간별조회 ===== */
+.period-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    background-color: #fafafa;
+}
+
+.period-search-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    flex-shrink: 0;
+}
+
+.period-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.period-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.period-divider {
+    width: 1px;
+    height: 18px;
+    background-color: #ddd;
+    flex-shrink: 0;
+}
+
+.period-select {
+    padding: 6px 8px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: inherit;
+    color: #333;
+    background-color: #fff;
+}
+
+.period-range {
+    gap: 6px;
+}
+
+.period-date-input {
+    padding: 5px 8px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: inherit;
+    color: #333;
+}
+
+.period-range-tilde {
+    color: #999;
+    font-size: 13px;
+}
+
+.btn-period-search {
+    margin-left: auto;
+    padding: 7px 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-period-search:hover {
+    background-color: #3d9140;
+}
+
+/* 조회 결과 없을 때 */
+.order-empty {
+    text-align: center;
+    padding: 40px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+/* ===== 페이지네이션 ===== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 0;
+}
+
+.page-prev,
+.page-next {
+    font-size: 13px;
+    color: #555;
+}
+
+.page-prev:hover,
+.page-next:hover {
+    color: #4CAF50;
+    text-decoration: underline;
+}
+
+.page-prev.disabled,
+.page-next.disabled {
+    color: #ccc;
+    pointer-events: none;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 10px;
+}
+
+.page-numbers .page-num {
+    font-size: 13px;
+    color: #555;
+}
+
+.page-numbers .page-num:hover {
+    color: #4CAF50;
+}
+
+.page-numbers .page-num.active {
+    color: #4CAF50;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ===== FOOTER (축약형) ===== */
+.footer-simple {
+    border-top: 1px solid #ddd;
+    margin-top: 60px;
+}
+
+.footer-simple .footer-copyright {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* =========================================================
+   모달 공통 베이스
+   (각 모달 사진을 받을 때마다 이 아래에 모달별 스타일 추가 예정)
+   ========================================================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 720px;
+    max-width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    position: sticky;
+    top: 0;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* 헤더 색상 변형 - 주문상세는 파란색 */
+.modal-header-blue {
+    background-color: #4a90d9;
+}
+
+.modal-date {
+    font-weight: normal;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.modal-section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+}
+
+.modal-body .modal-section-title {
+    margin-top: 20px;
+}
+
+.modal-body .modal-section-title:first-child {
+    margin-top: 0;
+}
+
+/* 주문정보 테이블 (주문상세 모달) */
+.modal-order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.modal-order-table th {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #838383;
+    color: #fff;
+    text-align: center;
+    border-right: 1px solid #ccc;
+}
+
+.modal-order-table th:last-child {
+    border-right: none;
+}
+
+.modal-order-table td {
+    padding: 14px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.modal-order-date {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.modal-order-product {
+    text-align: left;
+}
+
+.modal-pay-info {
+    font-size: 12px;
+    color: #555;
+    vertical-align: middle !important;
+}
+
+.modal-pay-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.modal-pay-info .modal-pay-total {
+    font-weight: bold;
+    color: #333;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.modal-order-status {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+/* 배송정보 테이블 (주문상세 모달) */
+.modal-delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid #ddd;
+}
+
+.modal-delivery-table th {
+    width: 110px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-delivery-table td {
+    padding: 12px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== 판매자정보 모달 ===== */
+.modal-seller-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modal-seller-table th {
+    width: 130px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    color: #333;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-seller-table td {
+    padding: 12px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-seller-notice {
+    font-size: 12px;
+    color: #888;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+.modal-btn-inquiry {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 0;
+    background-color: #4a90d9;
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-btn-inquiry:hover {
+    background-color: #3b75b3;
+}
+
+/* ===== 문의하기 모달 ===== */
+.modal-box-small {
+    width: 560px;
+}
+
+.modal-inquiry-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modal-inquiry-table th {
+    width: 90px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    color: #333;
+    vertical-align: top;
+}
+
+.modal-inquiry-table td {
+    padding: 10px 8px;
+}
+
+.inquiry-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: #333;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+.inquiry-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: inherit;
+}
+
+.inquiry-textarea {
+    width: 100%;
+    height: 140px;
+    padding: 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.modal-inquiry-btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.modal-btn-submit {
+    padding: 10px 28px;
+    background-color: #4a90d9;
+    color: #fff;
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-btn-submit:hover {
+    background-color: #3b75b3;
+}
+
+.modal-btn-cancel {
+    padding: 10px 28px;
+    background-color: #e0e0e0;
+    color: #888;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.modal-btn-cancel:hover {
+    background-color: #d5d5d5;
+}
+
+/* ===== 비밀번호 변경 모달 ===== */
+.modal-box-pw {
+    width: 400px;
+    position: relative;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.modal-body-pw {
+    padding: 32px 28px 28px;
+}
+
+.modal-title-left {
+    text-align: left;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.modal-body-pw .pw-check-row {
+    margin-bottom: 4px;
+}
+
+.modal-body-pw .modal-confirm-btn-group {
+    margin-top: 22px;
+    padding-bottom: 0;
+    gap: 10px;
+}
+
+.modal-body-pw .modal-btn-cancel,
+.modal-btn-primary {
+    flex: 1;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-body-pw .modal-btn-cancel {
+    background-color: #f1f2f4;
+    color: #555;
+}
+
+.modal-body-pw .modal-btn-cancel:hover {
+    background-color: #e4e5e8;
+}
+
+.modal-btn-primary {
+    background-color: #4a90d9;
+    color: #fff;
+}
+
+.modal-btn-primary:hover {
+    background-color: #357abd;
+}
+
+/* ===== 구매확정 모달 ===== */
+.modal-box-confirm {
+    width: 600px;
+}
+
+/* ===== 탈퇴 확인 모달 ===== */
+.modal-box-withdraw {
+    width: 380px;
+    position: relative;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.modal-close-plain {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close-plain:hover {
+    color: #666;
+}
+
+.modal-body-withdraw {
+    padding: 44px 32px 28px;
+    text-align: center;
+}
+
+.modal-warning-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background-color: #fdecea;
+    color: #e53935;
+    font-size: 26px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-confirm-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.modal-box-withdraw .modal-confirm-text {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    padding: 0 0 28px;
+}
+
+.modal-box-withdraw .modal-confirm-btn-group {
+    padding-bottom: 0;
+    gap: 10px;
+}
+
+.modal-box-withdraw .modal-btn-cancel,
+.modal-btn-danger {
+    flex: 1;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-box-withdraw .modal-btn-cancel {
+    background-color: #f1f2f4;
+    color: #555;
+}
+
+.modal-box-withdraw .modal-btn-cancel:hover {
+    background-color: #e4e5e8;
+}
+
+.modal-btn-danger {
+    background-color: #e53935;
+    color: #fff;
+}
+
+.modal-btn-danger:hover {
+    background-color: #c62828;
+}
+
+.modal-confirm-text {
+    width: 100%;
+    font-size: 15px;
+    color: #333;
+    line-height: 2;
+    text-align: center !important;
+    padding: 40px 0 36px;
+    margin: 0;
+}
+
+.modal-confirm-btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 20px;
+}
+
+/* ===== 상품평쓰기 모달 ===== */
+.modal-review-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modal-review-table th {
+    width: 90px;
+    padding: 14px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    color: #333;
+    vertical-align: top;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-review-table td {
+    padding: 14px 8px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+/* 별점 레이팅 */
+.star-rating {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.star {
+    font-size: 22px;
+    color: #ddd;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.1s;
+}
+
+.star:hover {
+    color: #f5b301;
+}
+
+.star.star-filled {
+    color: #f5b301;
+}
+
+/* 내용 입력 */
+.review-textarea {
+    width: 100%;
+    height: 110px;
+    padding: 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* 사진 첨부 */
+.review-file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.review-file-row:last-child {
+    margin-bottom: 0;
+}
+
+.review-file-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    font-size: 12px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    color: #333;
+    cursor: pointer;
+}
+
+.review-file-btn:hover {
+    background-color: #e6e6e6;
+}
+
+.review-file-input {
+    display: none;
+}
+
+.review-file-name {
+    font-size: 12px;
+    color: #888;
+}

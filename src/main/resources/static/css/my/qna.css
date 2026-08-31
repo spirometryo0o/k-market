@@ -1,0 +1,806 @@
+/* =========================================================
+   공통 초기화
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* =========================================================
+   공통 CSS 변수
+   ========================================================= */
+
+:root {
+    --color-gray-600: #555555;
+    --color-gray-200: #dddddd;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header-banner {
+    padding: 8px 0;
+    background: #fdece3;
+    text-align: center;
+    font-size: 13px;
+}
+
+.banner-placeholder {
+    color: #999;
+}
+
+.header-main {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+#header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#header .logo-text {
+    color: #ff5a1f;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+#header .logo-sub {
+    margin-top: 2px;
+    color: #999;
+    font-size: 11px;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    max-width: 480px;
+    padding: 4px 4px 4px 16px;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 24px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #ff5a1f;
+    color: #fff;
+    cursor: pointer;
+}
+
+.util-nav a {
+    color: var(--color-gray-600);
+}
+
+.util-nav a:hover {
+    color: #ff5a1f;
+}
+
+.header-nav {
+    border-top: 1px solid var(--color-gray-200);
+    border-bottom: 3px solid #ff5a1f;
+}
+
+.header-nav .container {
+    display: flex;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-nav a {
+    display: inline-block;
+    margin-bottom: -3px;
+    padding: 12px 20px;
+    border-bottom: 3px solid transparent;
+    color: #333;
+}
+
+.header-nav a:hover,
+.header-nav a[data-section].active {
+    border-bottom-color: #ff5a1f;
+    color: #ff5a1f;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.my-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    flex-shrink: 0;
+    width: 160px;
+    border: 1px solid #ddd;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 11px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 13px;
+}
+
+.sidebar-menu li:last-child a {
+    border-bottom: none;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    background-color: #f9fff9;
+    color: #4caf50;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   나의 쇼핑 정보
+   ========================================================= */
+
+.my-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 20px 28px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.my-summary-title {
+    position: relative;
+    padding-left: 12px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.my-summary-title::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background-color: #ff5a1f;
+    transform: translateY(-50%);
+}
+
+.summary-items {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 96px;
+    padding: 6px 0;
+}
+
+.summary-label {
+    color: #888;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.summary-num {
+    color: #ff5a1f;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.summary-divider {
+    width: 1px;
+    height: 28px;
+    background-color: #eee;
+}
+
+
+/* =========================================================
+   콘텐츠 영역
+   ========================================================= */
+
+.my-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   마이페이지 배너
+   ========================================================= */
+
+.my-banner {
+    width: 100%;
+    height: 86px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.my-banner a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.my-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.my-banner-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.my-banner-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   공통 섹션
+   ========================================================= */
+
+.my-section {
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    background-color: #fafafa;
+}
+
+.section-title {
+    color: #333;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   문의 테이블
+   ========================================================= */
+
+.qna-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.qna-table th {
+    padding: 10px 12px;
+    border-right: 1px solid #aaa;
+    background-color: #838383;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.qna-table th:last-child {
+    border-right: none;
+}
+
+.qna-table td {
+    height: 48px;
+    padding: 12px;
+    overflow: hidden;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.qna-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.qna-table tbody tr:hover td {
+    background-color: #fafafa;
+}
+
+.qna-table .qna-empty {
+    height: auto;
+    padding: 40px 0;
+    color: #777;
+    text-align: center;
+}
+
+
+/* =========================================================
+   문의 제목 버튼
+   ========================================================= */
+
+.qna-title-cell {
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+    text-align: center !important;
+}
+
+.qna-title-button {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.qna-title-button:hover {
+    color: #4a90d9;
+    text-decoration: underline;
+}
+
+.qna-title-button:focus,
+.qna-title-button:focus-visible,
+.qna-title-button:active {
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   문의 답변 상태
+   ========================================================= */
+
+.qna-status-button {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.qna-status-button.status-complete {
+    color: #333;
+    cursor: pointer;
+}
+
+.qna-status-button.status-complete:hover {
+    color: #4a90d9;
+    text-decoration: underline;
+}
+
+.qna-status-button.status-waiting {
+    color: #aaa;
+    cursor: default;
+}
+
+.qna-status-button:focus,
+.qna-status-button:focus-visible,
+.qna-status-button:active {
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   페이지네이션
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 0;
+}
+
+.page-prev,
+.page-next {
+    color: #555;
+    font-size: 13px;
+}
+
+.page-prev:hover,
+.page-next:hover {
+    color: #4caf50;
+    text-decoration: underline;
+}
+
+.page-prev.disabled,
+.page-next.disabled {
+    color: #ccc;
+    pointer-events: none;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 10px;
+}
+
+.page-numbers .page-num {
+    color: #555;
+    font-size: 13px;
+}
+
+.page-numbers .page-num:hover {
+    color: #4caf50;
+}
+
+.page-numbers .page-num.active {
+    color: #4caf50;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer-simple {
+    margin-top: 60px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-simple .footer-copyright {
+    padding: 20px;
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   모달 공통
+   ========================================================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 720px;
+    max-width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.modal-header {
+    display: flex;
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.modal-header-blue {
+    background-color: #4a90d9;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-close {
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    opacity: 0.8;
+}
+
+.modal-close:focus,
+.modal-close:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-section-title {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+    color: #333;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.modal-answer-title {
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   문의 상세 및 답변 테이블
+   ========================================================= */
+
+.modal-delivery-table {
+    width: 100%;
+    border-top: 1px solid #ddd;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.modal-delivery-table th {
+    width: 110px;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    background-color: #f7f7f7;
+    color: #333;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: top;
+}
+
+.modal-delivery-table td {
+    padding: 12px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    font-size: 13px;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.modal-pre-wrap {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+
+/* =========================================================
+   반응형
+   ========================================================= */
+
+@media screen and (max-width: 900px) {
+
+    main {
+        margin: 24px auto;
+        padding: 0 20px;
+    }
+
+    .my-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .summary-items {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .summary-item {
+        flex: 1;
+        width: auto;
+    }
+
+    .my-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar-menu ul {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .sidebar-menu li {
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu li a {
+        border-right: 1px solid #f0f0f0;
+        border-bottom: none;
+        white-space: nowrap;
+    }
+
+    .my-content {
+        width: 100%;
+    }
+
+    .qna-table {
+        min-width: 760px;
+    }
+
+    .my-section {
+        overflow-x: auto;
+    }
+}
+
+
+@media screen and (max-width: 600px) {
+
+    main {
+        padding: 0 12px;
+    }
+
+    .my-summary {
+        padding: 16px;
+    }
+
+    .summary-items {
+        gap: 0;
+    }
+
+    .summary-item {
+        min-width: 60px;
+    }
+
+    .summary-divider {
+        height: 24px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .modal-body {
+        padding: 14px;
+    }
+
+    .modal-delivery-table th {
+        width: 85px;
+        padding: 10px 8px;
+    }
+
+    .modal-delivery-table td {
+        padding: 10px 8px;
+    }
+}

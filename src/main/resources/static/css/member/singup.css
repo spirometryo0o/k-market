@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== HEADER (login.html과 동일) ===== */
+header {
+    border-bottom: 1px solid #d3ebd8;
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.06);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    border-bottom: 3px solid #4CAF50;
+}
+
+.logo {
+    width: 160px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* ===== MAIN ===== */
+main {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.terms-title {
+    font-size: 22px;
+    font-weight: bold;
+    text-align:  left;
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #333;
+}
+
+/* 약관 항목 */
+.terms-item {
+    margin-bottom: 20px;
+}
+
+.terms-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.terms-label-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 2px;
+    color: #fff;
+}
+
+.badge-required {
+    background-color: #c0392b;
+}
+
+.badge-optional {
+    background-color: #888;
+}
+
+.terms-label-text {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.terms-agree {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+}
+
+.terms-agree input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.terms-textarea {
+    width: 100%;
+    height: 90px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 12px;
+    color: #555;
+    resize: none;
+    background-color: #fff;
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    line-height: 1.6;
+}
+
+/* 전체 동의 */
+.terms-all {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+}
+
+.terms-agree-all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #c0392b;
+    cursor: pointer;
+}
+
+.terms-agree-all input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #c0392b;
+}
+
+/* 동의하기 버튼 */
+.btn-area {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-agree {
+    width: 200px;
+    padding: 14px 0;
+    background-color: #c0392b;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-agree:hover {
+    background-color: #a93226;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    border-top: 1px solid #ddd;
+    margin-top: 60px;
+}
+
+.footer-info {
+    background-color: #f7f7f7;
+    padding: 24px 40px;
+}
+
+.footer-nav {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    font-size: 13px;
+    color: #555;
+}
+
+.footer-nav a {
+    color: #555;
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+}
+
+.footer-info-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-logo-box {
+    width: 100px;
+    height: 70px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 12px;
+    flex-shrink: 0;
+    background-color: #fff;
+}
+
+.footer-company {
+    font-size: 13px;
+    line-height: 2;
+    color: #555;
+}
+
+.footer-company strong {
+    font-size: 15px;
+    color: #333;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.footer-cs {
+    font-size: 13px;
+    line-height: 2;
+    color: #555;
+}
+
+.footer-cs strong {
+    font-size: 15px;
+    color: #333;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.footer-copyright {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid #eee;
+}

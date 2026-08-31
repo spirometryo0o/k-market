@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title th:text="${!#strings.isEmpty(selectedCategory2)
+            ? selectedCategory1 + ' - ' + selectedCategory2
+                + ' FAQ - 케이마켓 고객센터'
+            : !#strings.isEmpty(selectedCategory1)
+                ? selectedCategory1 + ' FAQ - 케이마켓 고객센터'
+                : '자주하는 질문 - 케이마켓 고객센터'}">
+    자주하는 질문 - 케이마켓 고객센터
+  </title>
+
+  <link rel="stylesheet" th:href="@{/css/common.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+
+  <link rel="stylesheet"
+        th:href="@{/css/cs/cs-common.css}">
+
+  <link rel="stylesheet"
+        th:href="@{/css/cs/faqList.css}">
+</head>
+
+<body>
+
+<script th:if="${message}"
+        th:inline="javascript">
+  alert([[${message}]]);
+</script>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="page-wrapper">
+  <aside th:replace="~{fragments/aside :: aside}"></aside>
+  <div class="main-content">
+    <div id="wrapper">
+
+  <!-- 현재 위치 -->
+  <div class="breadcrumb">
+    <a th:href="@{/}">홈</a>
+
+    <span>&gt;</span>
+
+    <a th:href="@{/cs/index}">
+      고객센터
+    </a>
+
+    <span>&gt;</span>
+
+    <span>자주하는 질문</span>
+  </div>
+
+  <!-- 메인 영역 -->
+  <main>
+    <div class="cs-flex">
+
+      <!-- FAQ 1차 유형 메뉴 -->
+      <aside class="cs-aside">
+        <h2>자주하는 질문</h2>
+
+        <ul>
+          <li>
+            <a th:href="@{/cs/faqList}"
+               th:classappend="${#strings.isEmpty(selectedCategory1)}
+                                ? ' active'
+                                : ''">
+              전체
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='회원')}"
+               th:classappend="${selectedCategory1 == '회원'}
+                                ? ' active'
+                                : ''">
+              회원
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='상품')}"
+               th:classappend="${selectedCategory1 == '상품'}
+                                ? ' active'
+                                : ''">
+              상품
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='주문')}"
+               th:classappend="${selectedCategory1 == '주문'}
+                                ? ' active'
+                                : ''">
+              주문
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='결제')}"
+               th:classappend="${selectedCategory1 == '결제'}
+                                ? ' active'
+                                : ''">
+              결제
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='배송')}"
+               th:classappend="${selectedCategory1 == '배송'}
+                                ? ' active'
+                                : ''">
+              배송
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='취소·반품·교환')}"
+               th:classappend="${selectedCategory1 == '취소·반품·교환'}
+                                ? ' active'
+                                : ''">
+              취소·반품·교환
+            </a>
+          </li>
+
+          <li>
+            <a th:href="@{/cs/faqList(category1='쿠폰·혜택')}"
+               th:classappend="${selectedCategory1 == '쿠폰·혜택'}
+                                ? ' active'
+                                : ''">
+              쿠폰·혜택
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- FAQ 콘텐츠 -->
+      <section class="cs-content">
+
+        <!-- 제목 영역 -->
+        <div class="content-heading">
+          <div>
+            <h2 th:text="${!#strings.isEmpty(selectedCategory2)
+                                ? selectedCategory1 + ' > ' + selectedCategory2
+                                : !#strings.isEmpty(selectedCategory1)
+                                    ? selectedCategory1
+                                    : '전체'}">
+              전체
+            </h2>
+
+            <p class="desc"
+               th:text="${!#strings.isEmpty(selectedCategory2)
+                                ? selectedCategory2
+                                    + ' 관련 자주하는 질문입니다.'
+                                : !#strings.isEmpty(selectedCategory1)
+                                    ? selectedCategory1
+                                        + ' 관련 자주하는 질문입니다.'
+                                    : '케이마켓에서 자주 문의하는 질문을 확인할 수 있습니다.'}">
+              케이마켓에서 자주 문의하는 질문을 확인할 수 있습니다.
+            </p>
+          </div>
+
+          <a th:href="@{/cs/index}"
+             class="cs-home-link">
+            고객센터 홈
+          </a>
+        </div>
+
+        <!-- FAQ 2차 유형 필터 -->
+        <div class="faq-subcategory-filter"
+             th:if="${!#strings.isEmpty(selectedCategory1)}">
+
+          <a th:href="@{/cs/faqList(
+                                        category1=${selectedCategory1}
+                                   )}"
+             th:classappend="${#strings.isEmpty(selectedCategory2)}
+                            ? ' active'
+                            : ''">
+            전체
+          </a>
+
+          <!-- 회원 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '회원'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='회원',
+                                            category2='회원가입'
+                                       )}"
+               th:classappend="${selectedCategory2 == '회원가입'}
+                                ? ' active'
+                                : ''">
+              회원가입
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='회원',
+                                            category2='로그인'
+                                       )}"
+               th:classappend="${selectedCategory2 == '로그인'}
+                                ? ' active'
+                                : ''">
+              로그인
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='회원',
+                                            category2='비밀번호'
+                                       )}"
+               th:classappend="${selectedCategory2 == '비밀번호'}
+                                ? ' active'
+                                : ''">
+              비밀번호
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='회원',
+                                            category2='회원정보'
+                                       )}"
+               th:classappend="${selectedCategory2 == '회원정보'}
+                                ? ' active'
+                                : ''">
+              회원정보
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='회원',
+                                            category2='회원탈퇴'
+                                       )}"
+               th:classappend="${selectedCategory2 == '회원탈퇴'}
+                                ? ' active'
+                                : ''">
+              회원탈퇴
+            </a>
+          </th:block>
+
+          <!-- 상품 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '상품'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='상품',
+                                            category2='상품정보'
+                                       )}"
+               th:classappend="${selectedCategory2 == '상품정보'}
+                                ? ' active'
+                                : ''">
+              상품정보
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='상품',
+                                            category2='상품옵션'
+                                       )}"
+               th:classappend="${selectedCategory2 == '상품옵션'}
+                                ? ' active'
+                                : ''">
+              상품옵션
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='상품',
+                                            category2='재입고'
+                                       )}"
+               th:classappend="${selectedCategory2 == '재입고'}
+                                ? ' active'
+                                : ''">
+              재입고
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='상품',
+                                            category2='품절'
+                                       )}"
+               th:classappend="${selectedCategory2 == '품절'}
+                                ? ' active'
+                                : ''">
+              품절
+            </a>
+          </th:block>
+
+          <!-- 주문 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '주문'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='주문',
+                                            category2='주문조회'
+                                       )}"
+               th:classappend="${selectedCategory2 == '주문조회'}
+                                ? ' active'
+                                : ''">
+              주문조회
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='주문',
+                                            category2='주문변경'
+                                       )}"
+               th:classappend="${selectedCategory2 == '주문변경'}
+                                ? ' active'
+                                : ''">
+              주문변경
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='주문',
+                                            category2='주문취소'
+                                       )}"
+               th:classappend="${selectedCategory2 == '주문취소'}
+                                ? ' active'
+                                : ''">
+              주문취소
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='주문',
+                                            category2='주문오류'
+                                       )}"
+               th:classappend="${selectedCategory2 == '주문오류'}
+                                ? ' active'
+                                : ''">
+              주문오류
+            </a>
+          </th:block>
+
+          <!-- 결제 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '결제'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='결제',
+                                            category2='결제방법'
+                                       )}"
+               th:classappend="${selectedCategory2 == '결제방법'}
+                                ? ' active'
+                                : ''">
+              결제방법
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='결제',
+                                            category2='무통장입금'
+                                       )}"
+               th:classappend="${selectedCategory2 == '무통장입금'}
+                                ? ' active'
+                                : ''">
+              무통장입금
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='결제',
+                                            category2='결제오류'
+                                       )}"
+               th:classappend="${selectedCategory2 == '결제오류'}
+                                ? ' active'
+                                : ''">
+              결제오류
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='결제',
+                                            category2='현금영수증'
+                                       )}"
+               th:classappend="${selectedCategory2 == '현금영수증'}
+                                ? ' active'
+                                : ''">
+              현금영수증
+            </a>
+          </th:block>
+
+          <!-- 배송 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '배송'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='배송',
+                                            category2='배송조회'
+                                       )}"
+               th:classappend="${selectedCategory2 == '배송조회'}
+                                ? ' active'
+                                : ''">
+              배송조회
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='배송',
+                                            category2='배송지변경'
+                                       )}"
+               th:classappend="${selectedCategory2 == '배송지변경'}
+                                ? ' active'
+                                : ''">
+              배송지변경
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='배송',
+                                            category2='배송지연'
+                                       )}"
+               th:classappend="${selectedCategory2 == '배송지연'}
+                                ? ' active'
+                                : ''">
+              배송지연
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='배송',
+                                            category2='배송완료'
+                                       )}"
+               th:classappend="${selectedCategory2 == '배송완료'}
+                                ? ' active'
+                                : ''">
+              배송완료
+            </a>
+          </th:block>
+
+          <!-- 취소·반품·교환 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '취소·반품·교환'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='취소·반품·교환',
+                                            category2='주문취소'
+                                       )}"
+               th:classappend="${selectedCategory2 == '주문취소'}
+                                ? ' active'
+                                : ''">
+              주문취소
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='취소·반품·교환',
+                                            category2='반품신청'
+                                       )}"
+               th:classappend="${selectedCategory2 == '반품신청'}
+                                ? ' active'
+                                : ''">
+              반품신청
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='취소·반품·교환',
+                                            category2='교환신청'
+                                       )}"
+               th:classappend="${selectedCategory2 == '교환신청'}
+                                ? ' active'
+                                : ''">
+              교환신청
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='취소·반품·교환',
+                                            category2='환불'
+                                       )}"
+               th:classappend="${selectedCategory2 == '환불'}
+                                ? ' active'
+                                : ''">
+              환불
+            </a>
+          </th:block>
+
+          <!-- 쿠폰·혜택 2차 유형 -->
+          <th:block th:if="${selectedCategory1 == '쿠폰·혜택'}">
+            <a th:href="@{/cs/faqList(
+                                            category1='쿠폰·혜택',
+                                            category2='쿠폰사용'
+                                       )}"
+               th:classappend="${selectedCategory2 == '쿠폰사용'}
+                                ? ' active'
+                                : ''">
+              쿠폰사용
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='쿠폰·혜택',
+                                            category2='포인트'
+                                       )}"
+               th:classappend="${selectedCategory2 == '포인트'}
+                                ? ' active'
+                                : ''">
+              포인트
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='쿠폰·혜택',
+                                            category2='이벤트'
+                                       )}"
+               th:classappend="${selectedCategory2 == '이벤트'}
+                                ? ' active'
+                                : ''">
+              이벤트
+            </a>
+
+            <a th:href="@{/cs/faqList(
+                                            category1='쿠폰·혜택',
+                                            category2='할인혜택'
+                                       )}"
+               th:classappend="${selectedCategory2 == '할인혜택'}
+                                ? ' active'
+                                : ''">
+              할인혜택
+            </a>
+          </th:block>
+        </div>
+
+        <!-- FAQ 목록 -->
+        <ul class="faq-list-box"
+            th:if="${faqList != null
+                        and !#lists.isEmpty(faqList)}">
+
+          <li th:each="faq : ${faqList}">
+            <a th:href="@{/cs/faqView(
+                                            boardNo=${faq.boardNo}
+                                       )}">
+
+                            <span class="q-mark">
+                                Q.
+                            </span>
+
+              <span class="faq-category"
+                    th:if="${!#strings.isEmpty(faq.category2)}"
+                    th:text="|[${faq.category2}]|">
+                                [2차 유형]
+                            </span>
+
+              <span class="faq-title"
+                    th:text="${faq.title}">
+                                FAQ 질문 제목
+                            </span>
+
+              <span class="faq-arrow"
+                    aria-hidden="true">
+                                &gt;
+                            </span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- FAQ 목록 없음 -->
+        <div class="empty-box faq-empty-box"
+             th:if="${faqList == null
+                        or #lists.isEmpty(faqList)}">
+
+          <strong>등록된 FAQ가 없습니다.</strong>
+
+          <p th:text="${!#strings.isEmpty(selectedCategory2)
+                            ? selectedCategory2
+                                + ' 유형에 등록된 FAQ가 없습니다.'
+                            : !#strings.isEmpty(selectedCategory1)
+                                ? selectedCategory1
+                                    + ' 유형에 등록된 FAQ가 없습니다.'
+                                : '현재 등록된 FAQ가 없습니다.'}">
+            현재 등록된 FAQ가 없습니다.
+          </p>
+        </div>
+
+        <!-- 페이지네이션 -->
+        <div class="pagination"
+             th:if="${pageInfo != null
+                        and pageInfo.totalPages > 0}">
+
+          <a th:if="${pageInfo.currentPage > 1}"
+             th:href="@{/cs/faqList(
+                                            page=${pageInfo.currentPage - 1},
+                                            category1=${selectedCategory1},
+                                            category2=${selectedCategory2}
+                                       )}"
+             class="page-direction">
+            이전
+          </a>
+
+          <span th:unless="${pageInfo.currentPage > 1}"
+                class="page-direction disabled">
+                        이전
+                    </span>
+
+          <th:block th:each="pageNumber :
+                        ${#numbers.sequence(
+                            pageInfo.startPage,
+                            pageInfo.endPage
+                        )}">
+
+            <a th:href="@{/cs/faqList(
+                                                page=${pageNumber},
+                                                category1=${selectedCategory1},
+                                                category2=${selectedCategory2}
+                                           )}"
+               th:text="${pageNumber}"
+               th:classappend="${pageNumber
+                                == pageInfo.currentPage}
+                                ? ' active'
+                                : ''">
+              1
+            </a>
+          </th:block>
+
+          <a th:if="${pageInfo.currentPage
+                        < pageInfo.totalPages}"
+             th:href="@{/cs/faqList(
+                                            page=${pageInfo.currentPage + 1},
+                                            category1=${selectedCategory1},
+                                            category2=${selectedCategory2}
+                                       )}"
+             class="page-direction">
+            다음
+          </a>
+
+          <span th:unless="${pageInfo.currentPage
+                        < pageInfo.totalPages}"
+                class="page-direction disabled">
+                        다음
+                    </span>
+        </div>
+
+      </section>
+    </div>
+  </main>
+    </div>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+</div>
+
+</body>
+</html>

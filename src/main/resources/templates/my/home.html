@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="context-path" th:content="@{/}">
+    <title>마이페이지 | K-Market</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/my/home.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="page-wrapper">
+    <div class="main-content">
+        <main>
+    <section class="my-summary">
+        <span class="my-summary-title">나의 쇼핑정보</span>
+        <div class="summary-items">
+            <div class="summary-item">
+                <span class="summary-label">주문</span>
+                <span class="summary-num" th:text="${totalOrderCount}">0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">쿠폰</span>
+                <span class="summary-num" th:text="${myCouponCount}">0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">포인트</span>
+                <span class="summary-num" th:text="${myPointBalance}">0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">
+                    문의
+                </span>
+
+                <span class="summary-num"
+                      th:text="${qnaList != null
+                                ? #lists.size(qnaList)
+                                : 0}">
+                    0
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="my-wrapper">
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a th:href="@{/my/order}" data-menu="orders">전체주문내역</a></li>
+                    <li><a th:href="@{/point/list}" data-menu="points">포인트내역</a></li>
+                    <li><a th:href="@{/my/coupon}" data-menu="coupons">쿠폰</a></li>
+                    <li><a th:href="@{/review/list}" data-menu="reviews">나의리뷰</a></li>
+                    <li><a th:href="@{/my/qna}" data-menu="inquiry">문의하기</a></li>
+                    <li><a th:href="@{/my/info}" data-menu="settings">나의설정</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="my-content">
+            <div class="my-banner">
+                <a th:if="${myPageBanner != null}"
+                   th:href="${myPageBanner.link != null and !#strings.isEmpty(myPageBanner.link) ? myPageBanner.link : '#'}"
+                   target="_blank">
+                    <img th:src="@{|/files/${myPageBanner.fileId}|}" th:alt="${myPageBanner.name}">
+                </a>
+                <a th:unless="${myPageBanner != null}" th:href="@{/event/summer-sale}" target="_blank">
+                    <img th:src="@{/images/banner/banner_810x86.png}" alt="K-Market 이벤트 배너">
+                </a>
+            </div>
+
+            <section class="my-section">
+                <div class="section-header">
+                    <span class="section-title">최근주문내역</span>
+                    <a th:href="@{/my/order}" class="btn-more" id="moreOrdersBtn">더보기 &gt;</a>
+                </div>
+                <table class="order-table">
+                    <thead>
+                    <tr>
+                        <th style="width:120px;">날짜</th>
+                        <th>상품정보</th>
+                        <th style="width:100px;">상태</th>
+                        <th style="width:110px;">확인 / 신청</th>
+                    </tr>
+                    </thead>
+                    <tbody id="recentOrderListBody">
+                    <tr><td colspan="4" class="order-empty">최근 주문내역을 불러오는 중입니다.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="my-section">
+                <div class="section-header">
+                    <span class="section-title">포인트적립내역</span>
+                    <a th:href="@{/point/list}" class="btn-more">더보기 &gt;</a>
+                </div>
+                <table class="point-table">
+                    <thead>
+                    <tr>
+                        <th>날짜</th>
+                        <th>구분</th>
+                        <th>주문번호</th>
+                        <th>적립금액</th>
+                        <th>비고</th>
+                        <th>유효기간</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${recentPoints == null or #lists.isEmpty(recentPoints)}">
+                        <td colspan="6">조회된 포인트내역이 없습니다.</td>
+                    </tr>
+                    <tr th:each="point : ${recentPoints}">
+                        <td th:text="${point.createdAt}">2026-07-15</td>
+                        <td th:text="${point.content}">적립</td>
+                        <td th:text="${point.orderNo > 0 ? point.orderNo : '-'}">-</td>
+                        <td th:class="${point.point >= 0 ? 'point-plus' : 'point-minus'}"
+                            th:text="${point.point >= 0 ? '+' + #numbers.formatInteger(point.point, 1, 'COMMA') : '-' + #numbers.formatInteger(-point.point, 1, 'COMMA')}">+0</td>
+                        <td th:text="${point.note}">-</td>
+                        <td th:text="${point.expireDate != null and !#strings.isEmpty(point.expireDate) ? point.expireDate : '-'}">-</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="my-section">
+                <div class="section-header">
+                    <span class="section-title">상품평</span>
+                    <a th:href="@{/review/list}" class="btn-more">더보기 &gt;</a>
+                </div>
+                <table class="review-list-table">
+                    <thead>
+                    <tr>
+                        <th style="width:60px;">번호</th>
+                        <th>상품명</th>
+                        <th>내용</th>
+                        <th style="width:120px;">평점</th>
+                        <th style="width:110px;">작성일</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${recentReviews == null or #lists.isEmpty(recentReviews)}">
+                        <td colspan="5">작성한 상품평이 없습니다.</td>
+                    </tr>
+                    <tr th:each="review : ${recentReviews}">
+                        <td th:text="${review.reviewNo}">1</td>
+                        <td th:text="${review.productNo + ' / ' + review.productName}">상품번호 / 상품명</td>
+                        <td th:text="${review.content}">-</td>
+                        <td class="review-list-star">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}"
+                                  th:class="${i <= review.rating ? 'star-filled' : 'star-empty'}"
+                                  th:text="${i <= review.rating ? '★' : '☆'}">★</span>
+                        </td>
+                        <td th:text="${review.createdAt}">2026-07-15</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 문의내역 -->
+            <section class="my-section">
+
+                <div class="section-header">
+
+        <span class="section-title">
+            문의내역
+        </span>
+
+                    <a th:href="@{/my/qna}"
+                       class="btn-more"
+                       id="moreInquiryBtn">
+                        더보기 &gt;
+                    </a>
+
+                </div>
+
+
+                <table class="inquiry-list-table">
+
+                    <thead>
+                    <tr>
+
+                        <th style="width:60px;">
+                            번호
+                        </th>
+
+                        <th style="width:100px;">
+                            문의채널
+                        </th>
+
+                        <th style="width:150px;">
+                            문의유형
+                        </th>
+
+                        <th>
+                            제목
+                        </th>
+
+                        <th style="width:110px;">
+                            작성일
+                        </th>
+
+                        <th style="width:80px;">
+                            상태
+                        </th>
+
+                    </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    <!-- 문의내역이 없는 경우 -->
+                    <tr th:if="${recentQnaList == null
+                    or #lists.isEmpty(recentQnaList)}">
+
+                        <td colspan="6">
+                            조회된 문의내역이 없습니다.
+                        </td>
+
+                    </tr>
+
+
+                    <!-- 로그인 회원의 최근 문의내역 5개 -->
+                    <tr th:each="qna, stat : ${recentQnaList}">
+
+                        <!-- 번호 -->
+                        <td th:text="${stat.count}">
+                            1
+                        </td>
+
+
+                        <!-- 문의채널 -->
+                        <td>
+                            고객센터
+                        </td>
+
+
+                        <!-- 문의유형 -->
+                        <td th:text="${qna.category2 != null
+                          and !#strings.isEmpty(qna.category2)
+                          ? qna.category1 + ' / ' + qna.category2
+                          : qna.category1}">
+                            주문 / 주문변경
+                        </td>
+
+
+                        <!-- 제목 -->
+                        <td class="inquiry-title">
+
+                            <a th:href="@{/my/qna}"
+                               th:text="${qna.title}">
+                                문의 제목
+                            </a>
+
+                        </td>
+
+
+                        <!-- 작성일 -->
+                        <td th:text="${qna.createdAt != null
+                          ? #temporals.format(
+                              qna.createdAt,
+                              'yyyy-MM-dd'
+                            )
+                          : '-'}">
+                            2026-07-15
+                        </td>
+
+
+                        <!-- 상태 -->
+                        <td>
+
+                            <!-- 답변 완료 -->
+                            <span class="inquiry-status-done"
+                                  th:if="${qna.answer != null
+                             and !#strings.isEmpty(qna.answer)}">
+                    답변완료
+                </span>
+
+
+                            <!-- 답변 대기 -->
+                            <span class="inquiry-status-checking"
+                                  th:unless="${qna.answer != null
+                                 and !#strings.isEmpty(qna.answer)}">
+                    답변대기
+                </span>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+        </div>
+    </div>
+</main>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</div>
+
+<div class="modal-overlay" id="orderDetailModal">
+    <div class="modal-box">
+        <div class="modal-header modal-header-blue">
+            <span class="modal-title">주문상세 <span class="modal-date" id="detailDate">-</span></span>
+            <button type="button" class="modal-close" data-close="orderDetailModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section-title">주문정보</div>
+            <table class="modal-order-table">
+                <thead>
+                <tr>
+                    <th style="width:100px;">날짜</th>
+                    <th>상품정보</th>
+                    <th style="width:130px;">결제금액</th>
+                    <th style="width:80px;">상태</th>
+                </tr>
+                </thead>
+                <tbody id="orderDetailItemsBody">
+                <tr><td colspan="4">주문정보를 불러오는 중입니다.</td></tr>
+                </tbody>
+            </table>
+            <div class="modal-confirm-btn-group">
+                <button type="button" class="modal-btn-cancel" id="orderCancelBtn" hidden>주문취소</button>
+                <button type="button" class="modal-btn-submit" data-close="orderDetailModal">확인</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="confirmPurchaseModal">
+    <div class="modal-box small-modal">
+        <div class="modal-header modal-header-blue">
+            <span class="modal-title">구매확정</span>
+            <button type="button" class="modal-close" data-close="confirmPurchaseModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-confirm-text">상품을 받으셨나요?<br>상품을 받은 경우에만 구매확정을 진행해주세요.</p>
+            <div class="modal-confirm-btn-group">
+                <button type="button" class="modal-btn-submit js-confirm-ok">확인</button>
+                <button type="button" class="modal-btn-cancel" data-close="confirmPurchaseModal">취소</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="reviewWriteModal">
+    <div class="modal-box">
+        <div class="modal-header modal-header-blue">
+            <span class="modal-title">상품평작성하기</span>
+            <button type="button" class="modal-close" data-close="reviewWriteModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <table class="modal-review-table">
+                <tbody>
+                <tr>
+                    <th>상품명</th>
+                    <td id="reviewProductName">상품명 출력</td>
+                </tr>
+                <tr>
+                    <th>만족도</th>
+                    <td>
+                        <div class="star-rating" id="reviewStarRating">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>내용</th>
+                    <td>
+                        <textarea class="review-textarea" id="reviewContent" maxlength="200" placeholder="최소 10자이상 200자내 외로작성해세요 ."></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th>사진</th>
+                    <td>
+                        <div class="review-file-row">
+                            <label class="review-file-btn">
+                                파일선택
+                                <input type="file" class="review-file-input" data-index="1" accept="image/*">
+                            </label>
+                            <span class="review-file-name" id="reviewFileName1">선택된파일없음</span>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="modal-confirm-btn-group">
+                <button type="button" class="modal-btn-submit" id="reviewSubmitBtn">작성완료</button>
+                <button type="button" class="modal-btn-cancel" data-close="reviewWriteModal">취소</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="returnRequestModal">
+    <div class="modal-box">
+        <div class="modal-header modal-header-blue">
+            <span class="modal-title">반품요청</span>
+            <button type="button" class="modal-close" data-close="returnRequestModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section-title">상품정보</div>
+            <table class="modal-order-table">
+                <tbody>
+                <tr>
+                    <td class="modal-order-date" id="returnDate">-</td>
+                    <td class="modal-order-product">
+                        <div class="product-inner">
+                            <div class="product-img" id="returnThumb">상품이미지</div>
+                            <div class="product-info">
+                                <p class="order-no" id="returnOrderNo">주문번호 : -</p>
+                                <p class="company-name" id="returnCompany">-</p>
+                                <p class="product-name" id="returnProduct">-</p>
+                                <p class="product-qty" id="returnQty">수량 : -</p>
+                                <p class="product-price" id="returnPrice">0원</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="modal-section-title">반품정보 입력</div>
+            <table class="modal-review-table">
+                <tbody>
+                <tr>
+                    <th>반품유형</th>
+                    <td>
+                        <label class="inquiry-radio"><input type="radio" name="returnType" value="simple"> 단순 변심</label>
+                        <label class="inquiry-radio"><input type="radio" name="returnType" value="defect"> 파손 및 불량</label>
+                        <label class="inquiry-radio"><input type="radio" name="returnType" value="mistake"> 주문 실수</label>
+                        <label class="inquiry-radio"><input type="radio" name="returnType" value="etc"> 기타</label>
+                    </td>
+                </tr>
+                <tr><th>사유입력</th><td><input type="text" class="inquiry-input" id="returnReason"></td></tr>
+                </tbody>
+            </table>
+            <div class="modal-confirm-btn-group">
+                <button type="button" class="modal-btn-submit" id="returnSubmitBtn">반품요청</button>
+                <button type="button" class="modal-btn-cancel" data-close="returnRequestModal">취소</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="exchangeRequestModal">
+    <div class="modal-box">
+        <div class="modal-header modal-header-blue">
+            <span class="modal-title">교환요청</span>
+            <button type="button" class="modal-close" data-close="exchangeRequestModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section-title">상품정보</div>
+            <table class="modal-order-table">
+                <tbody>
+                <tr>
+                    <td class="modal-order-date" id="exchangeDate">-</td>
+                    <td class="modal-order-product">
+                        <div class="product-inner">
+                            <div class="product-img" id="exchangeThumb">상품이미지</div>
+                            <div class="product-info">
+                                <p class="order-no" id="exchangeOrderNo">주문번호 : -</p>
+                                <p class="company-name" id="exchangeCompany">-</p>
+                                <p class="product-name" id="exchangeProduct">-</p>
+                                <p class="product-qty" id="exchangeQty">수량 : -</p>
+                                <p class="product-price" id="exchangePrice">0원</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="modal-section-title">교환정보 입력</div>
+            <table class="modal-review-table">
+                <tbody>
+                <tr>
+                    <th>교환유형</th>
+                    <td>
+                        <label class="inquiry-radio"><input type="radio" name="exchangeType" value="simple"> 단순 교환</label>
+                        <label class="inquiry-radio"><input type="radio" name="exchangeType" value="defect"> 파손 및 불량</label>
+                        <label class="inquiry-radio"><input type="radio" name="exchangeType" value="mistake"> 주문 실수</label>
+                        <label class="inquiry-radio"><input type="radio" name="exchangeType" value="etc"> 기타</label>
+                    </td>
+                </tr>
+                <tr><th>사유입력</th><td><input type="text" class="inquiry-input" id="exchangeReason"></td></tr>
+                </tbody>
+            </table>
+            <div class="modal-confirm-btn-group">
+                <button type="button" class="modal-btn-submit" id="exchangeSubmitBtn">교환요청</button>
+                <button type="button" class="modal-btn-cancel" data-close="exchangeRequestModal">취소</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/my/home.js}"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${page.product().prodName} + ' - KMarket'">상품보기 - KMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/product/view.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<div class="page-wrapper">
+    <aside th:replace="~{fragments/aside :: aside}"></aside>
+
+    <main class="main-content">
+        <div class="view-header">
+            <h1 class="view-title">상품보기</h1>
+
+            <nav class="breadcrumb">
+                <a th:href="@{/}">HOME</a>
+                <th:block th:if="${page.parentCate() != null}">
+                    <span class="sep">&gt;</span>
+                    <a th:href="@{/product/list(category=${page.parentCate().cateId})}" th:text="${page.parentCate().name}">1차 카테고리</a>
+                </th:block>
+                <span class="sep">&gt;</span>
+                <a th:if="${page.subCate() != null}"
+                   th:href="@{/product/list(category=${page.subCate().cateId})}"
+                   class="current"
+                   th:text="${page.subCate().name}">현재 카테고리</a>
+            </nav>
+        </div>
+
+        <div class="view-basic">
+            <div class="view-img">
+                <img th:if="${page.product().thumb1FileId != null}"
+                     th:src="@{/files/{id}(id=${page.product().thumb1FileId})}"
+                     th:alt="${page.product().prodName}">
+                <span th:unless="${page.product().thumb1FileId != null}" class="dummy-img">📷</span>
+            </div>
+
+            <div class="view-info">
+                <div class="brand-row">
+                    <span class="pno" th:text="'상품번호: ' + ${page.product().prodNo}">상품번호</span>
+                    <span class="brand" th:text="${page.product().maker}">제조사</span>
+                </div>
+                <h2 class="title" th:text="${page.product().prodName}">상품명</h2>
+                <p class="desc" th:text="${page.product().description}">상품 설명</p>
+
+                <div class="price-wrap">
+                    <div class="del-price"
+                         th:if="${page.product().discount > 0}"
+                         th:text="${#numbers.formatInteger(page.product().price, 0, 'COMMA')} + '원'">89,000원</div>
+                    <div class="sale-row">
+                        <span class="rate"
+                              th:if="${page.product().discount > 0}"
+                              th:text="${page.product().discount} + '%↓'">30%↓</span>
+                        <span class="final-price">
+                            <span th:remove="tag" th:text="${#numbers.formatInteger(page.product().salePrice, 0, 'COMMA')}">62,300</span><span>원</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="view-summary">
+                    <div class="row">
+                        <div class="th">배송비</div>
+                        <div class="td">
+                            <span th:if="${page.product().freeShipping}">무료배송</span>
+                            <span th:unless="${page.product().freeShipping}"
+                                  th:text="${#numbers.formatInteger(page.product().deliveryFee, 0, 'COMMA')} + '원'">3,000원</span>
+                            <span class="summary-note">(제주/도서산간 추가 배송비가 발생할 수 있습니다)</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="th">배송안내</div>
+                        <div class="td">
+                            <span th:text="${page.todayDate()} + '(' + ${page.todayDayOfWeek()} + ')로부터 3일이내 배송'">7월 13일(월)로부터 3일이내 배송</span>
+                            <span class="highlight"
+                                  th:text="${page.expectedDeliveryDate()} + '(' + ${page.expectedDeliveryDayOfWeek()} + ') 도착 예정'">7월 16일(목) 도착 예정</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="th">상품평</div>
+                        <div class="td">
+                            <span class="stars" th:text="${page.product().ratingStars}">☆☆☆☆☆</span>
+                            <span th:text="'(' + ${#numbers.formatInteger(page.product().reviewCount, 0, 'COMMA')} + '건)'">(0건)</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="th">판매자</div>
+                        <div class="td" th:text="${page.product().seller != null ? page.product().seller : page.product().sellerUid}">판매자</div>
+                    </div>
+                    <div class="row">
+                        <div class="th">재고</div>
+                        <div class="td"
+                             id="variantStock"
+                             th:attr="data-total-stock=${page.product().stock}"
+                             th:text="${page.product().stock <= 0 ? '품절' : (#numbers.formatInteger(page.product().stock, 0, 'COMMA') + '개')}">0개</div>
+                    </div>
+                </div>
+
+                <div class="option-summary"
+                     th:if="${page.product().optionGroups != null and !#lists.isEmpty(page.product().optionGroups)}"
+                     data-option-selector>
+                    <div class="option-group" th:each="group : ${page.product().optionGroups}">
+                        <label class="option-group-name"
+                               th:for="|option-group-${group.id}|"
+                               th:text="${group.name}">옵션명</label>
+                        <select class="option-select"
+                                th:id="|option-group-${group.id}|"
+                                data-option-select
+                                required>
+                            <option value="">선택</option>
+                            <option th:each="item : ${group.items}"
+                                    th:value="${item.id}"
+                                    th:text="${item.value}">옵션값</option>
+                        </select>
+                    </div>
+                    <p class="option-required-message" data-option-message>옵션을 선택해주세요.</p>
+                </div>
+
+                <div class="variant-stock-list" th:if="${page.product().variants != null and !#lists.isEmpty(page.product().variants)}">
+                    <div class="variant-stock-title">조합별 재고</div>
+                    <ul>
+                        <li th:each="variant : ${page.product().variants}">
+                            <span class="variant-name"
+                                  th:text="${variant.items == null or #lists.isEmpty(variant.items)}
+                                      ? '기본상품'
+                                      : ${#strings.listJoin(variant.items.![value], ' / ')}">기본상품</span>
+                            <span class="variant-stock"
+                                  th:classappend="${variant.stock <= 0 or variant.status != 'ON_SALE'} ? ' sold-out'"
+                                  th:text="${variant.stock <= 0 or variant.status != 'ON_SALE'}
+                                      ? '품절'
+                                      : ${#numbers.formatInteger(variant.stock, 0, 'COMMA')} + '개'">0개</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="count-wrap">
+                    <span class="name">수량</span>
+                    <div class="count-control" th:attr="data-unit-price=${page.product().salePrice}">
+                        <button type="button">-</button>
+                        <input type="text" value="1" readonly>
+                        <button type="button">+</button>
+                    </div>
+                </div>
+
+                <div class="total-price-wrap">
+                    <span class="label">총 상품금액</span>
+                    <span class="total">
+                        <span th:remove="tag" th:text="${#numbers.formatInteger(page.product().salePrice, 0, 'COMMA')}">62,300</span><span>원</span>
+                    </span>
+                </div>
+
+                <div class="btn-wrap">
+                    <button type="button" class="btn-cart" th:disabled="${page.product().stock <= 0}">장바구니 담기</button>
+                    <button type="button" class="btn-buy" th:disabled="${page.product().stock <= 0}">바로 구매하기</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-tabs">
+            <a href="#detail" class="active">상품상세정보</a>
+            <a href="#notice">상품정보 제공고시</a>
+            <a href="#review">상품리뷰</a>
+        </div>
+
+        <article id="detail" class="content-section">
+            <h3 class="sec-title">상품상세정보</h3>
+            <div class="detail-content">
+                <img th:if="${page.product().detailInfoFileId != null}"
+                     th:src="@{/files/{id}(id=${page.product().detailInfoFileId})}"
+                     th:alt="${page.product().prodName} + ' 상세 이미지'">
+                <div th:unless="${page.product().detailInfoFileId != null}" class="detail-empty">
+                    등록된 상세 이미지가 없습니다.
+                </div>
+            </div>
+        </article>
+
+        <article id="notice" class="content-section">
+            <h3 class="sec-title">상품정보 제공고시</h3>
+            <h4 class="notice-subtitle">공통 상품정보 제공고시</h4>
+            <table class="info-table">
+                <tbody>
+                <tr>
+                    <th>상품번호</th>
+                    <td th:text="${page.product().prodNo}">상품번호</td>
+                </tr>
+                <tr>
+                    <th>상품상태</th>
+                    <td th:switch="${page.product().status}">
+                        <span th:case="'ON_SALE'">새상품</span>
+                        <span th:case="'STOPPED'">판매중지</span>
+                        <span th:case="'DELETED'">삭제</span>
+                        <span th:case="*" th:text="${page.product().status}">상태</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>부가세 면세여부</th>
+                    <td th:text="${page.product().taxType}">과세상품</td>
+                </tr>
+                <tr>
+                    <th>영수증 발행</th>
+                    <td th:text="${page.product().receiptIssueType}">영수증 발행</td>
+                </tr>
+                <tr>
+                    <th>사업자 구분</th>
+                    <td th:text="${page.product().businessType}">사업자 구분</td>
+                </tr>
+                <tr>
+                    <th>브랜드</th>
+                    <td th:text="${page.product().brand}">브랜드</td>
+                </tr>
+                <tr>
+                    <th>원산지</th>
+                    <td th:text="${page.product().origin}">원산지</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h4 class="notice-subtitle notice-subtitle-category">상품군별 상품정보 제공고시</h4>
+            <table class="info-table">
+                <tbody>
+                <tr>
+                    <th>상품군</th>
+                    <td th:text="${page.product().infoNoticeTypeName != null ? page.product().infoNoticeTypeName : page.product().infoNoticeType}">상품군</td>
+                </tr>
+                <tr th:each="notice : ${page.product().noticeValues}">
+                    <th th:text="${notice.label}">항목명</th>
+                    <td th:text="${notice.value}">항목 값</td>
+                </tr>
+                <tr th:if="${page.product().noticeValues == null or #lists.isEmpty(page.product().noticeValues)}">
+                    <th>제공고시</th>
+                    <td>등록된 상품군별 상품정보 제공고시가 없습니다.</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
+
+        <article id="review" class="content-section" th:attr="data-product-no=${page.product().prodNo}">
+            <h3 class="sec-title">상품리뷰</h3>
+            <div class="review-empty">
+                <span class="stars" th:text="${page.product().ratingStars}">☆☆☆☆☆</span>
+                <span th:text="${#numbers.formatDecimal(page.product().rating, 1, 1)} + ' / 5.0'">0.0 / 5.0</span>
+                <span th:text="'리뷰 ' + ${#numbers.formatInteger(page.product().reviewCount, 0, 'COMMA')} + '건'">리뷰 0건</span>
+            </div>
+            <div class="review-list" data-review-list></div>
+            <nav class="review-pagination" data-review-pagination></nav>
+        </article>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </main>
+</div>
+
+<div class="review-detail-modal" id="productReviewDetailModal" hidden>
+    <div class="review-detail-box" role="dialog" aria-modal="true" aria-labelledby="productReviewDetailTitle">
+        <div class="review-detail-header">
+            <strong id="productReviewDetailTitle">상품평 상세</strong>
+            <button type="button" class="review-detail-close" data-review-detail-close>&times;</button>
+        </div>
+        <div class="review-detail-body">
+            <div class="review-detail-meta">
+                <span id="productReviewDetailStars" class="stars"></span>
+                <span id="productReviewDetailMember"></span>
+                <span id="productReviewDetailDate"></span>
+            </div>
+            <figure class="review-detail-image" id="productReviewDetailImage" hidden></figure>
+            <dl class="review-detail-info">
+                <div>
+                    <dt>상품번호</dt>
+                    <dd id="productReviewDetailProductNo"></dd>
+                </div>
+                <div>
+                    <dt>상품명</dt>
+                    <dd id="productReviewDetailProductName"></dd>
+                </div>
+                <div>
+                    <dt>내용</dt>
+                    <dd id="productReviewDetailContent"></dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/common.js}"></script>
+<script th:inline="javascript">
+    window.productVariants = /*[[${page.product().variants}]]*/ [];
+</script>
+<script type="module" th:src="@{/js/product/view.js}"></script>
+
+</body>
+</html>
